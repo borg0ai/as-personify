@@ -76,13 +76,13 @@ Nuwa está construido sobre el estándar abierto [Agent Skills](https://agentski
 Abre tu agente compatible con skills — Claude Code, Codex, Cursor, OpenClaw, Hermes, CodeBuddy, Workbuddy, Gemini CLI, OpenCode y 50+ más — y dile:
 
 ```
-Instala este skill: https://github.com/alchaincyf/nuwa-skill
+Instala este skill: https://github.com/borg0ai/as-personify
 ```
 
 O usa el instalador CLI universal ([vercel-labs/skills](https://github.com/vercel-labs/skills), soporta 55+ runtimes):
 
 ```bash
-npx skills add alchaincyf/nuwa-skill
+npx skills add borg0ai/as-personify --skill personify
 ```
 
 Auto-detecta tu runtime y coloca el skill en el directorio correcto. Agrega `-a claude-code` / `-a codex` / `-a cursor` / `-a openclaw` para apuntar a uno específico.
@@ -94,22 +94,24 @@ Auto-detecta tu runtime y coloca el skill en el directorio correcto. Agrega `-a 
 
 | Runtime | Ruta |
 |---|---|
-| Claude Code | `~/.claude/skills/nuwa-skill/` |
-| Codex CLI | `~/.codex/skills/nuwa-skill/` |
-| Cursor | `~/.cursor/skills/nuwa-skill/` |
-| OpenClaw | `~/.openclaw/workspace/skills/nuwa-skill/` |
-| Hermes Agent | ejecuta `tools/install_hermes_skill.py` |
+| Claude Code | `~/.claude/skills/personify/` |
+| Codex CLI | `~/.codex/skills/personify/` |
+| Cursor | `~/.cursor/skills/personify/` |
+| OpenClaw | `~/.openclaw/workspace/skills/personify/` |
+| Hermes Agent | use its configured skills directory |
 | Cualquier otro | clonar en el directorio `skills/` de ese runtime |
 
 ```bash
-git clone https://github.com/alchaincyf/nuwa-skill <ruta-de-arriba>
+git clone https://github.com/borg0ai/as-personify /tmp/as-personify
+cp -R /tmp/as-personify/skills/personify <runtime-skills-directory>/personify
+# Replace placeholder with parent directory from runtime table
 ```
 
 </details>
 
 ### Opción 3: Usar como referencia (sin runtime)
 
-Incluso sin un runtime con skills automáticos, puedes pegar cualquier `SKILL.md` en tu contexto — Nuwa es markdown plano + YAML frontmatter.
+Incluso sin un runtime con skills automáticos, puedes pegar `skills/personify/SKILL.md` en tu contexto — Nuwa es markdown plano + YAML frontmatter.
 
 ---
 
@@ -190,7 +192,7 @@ Nuwa ya ha destilado 14 personas + 1 tema. Cada uno es un skill independiente y 
 
 Los skills de personas destilan cómo piensa una mente; el skill temático destila la metodología de un campo. Cada repo incluye datos completos de investigación y conversaciones de ejemplo.
 
-🧪 **Tarjeta de fidelidad**: los 15 skills oficiales pasaron pruebas ciegas independientes con doble agente (consistencia de postura / reconocibilidad de estilo / honestidad en los límites / transparencia de fuentes / completitud estructural; metodología en [references/fidelity-scorecard.md](references/fidelity-scorecard.md)), **todos grado A (≥85)**. Puntuaciones: MrBeast/Naval/Taleb/Jobs/Karpathy/Paul Graham/Zhang Xuefeng 97 · Munger/Feynman/X Mentor 96 · Trump 95 · Ilya 94 · Zhang Yiming 93 · Sun Yuchen 91 · Musk 89. Tarjeta completa en el `FIDELITY.md` de cada skill.
+🧪 **Tarjeta de fidelidad**: los 15 skills oficiales pasaron pruebas ciegas independientes con doble agente (consistencia de postura / reconocibilidad de estilo / honestidad en los límites / transparencia de fuentes / completitud estructural; metodología en [skills/personify/references/fidelity-scorecard.md](skills/personify/references/fidelity-scorecard.md)), **todos grado A (≥85)**. Puntuaciones: MrBeast/Naval/Taleb/Jobs/Karpathy/Paul Graham/Zhang Xuefeng 97 · Munger/Feynman/X Mentor 96 · Trump 95 · Ilya 94 · Zhang Yiming 93 · Sun Yuchen 91 · Musk 89. Tarjeta completa en el `FIDELITY.md` de cada skill.
 
 ¿Quieres a alguien que no está en la lista? Instala Nuwa y solo di «destila a XXX».
 
@@ -201,7 +203,7 @@ Los skills de personas destilan cómo piensa una mente; el skill temático desti
 El ecosistema de Nuwa crece con la comunidad, por dos caminos distintos:
 
 - **`SKILL.md` es el activo central y no acepta PRs externos**. ¿Encontraste un bug o mejora en la metodología? → abre un issue para discutir; las ideas adoptadas las implementa el mantenedor y se agradecen en el commit (precedente en el PR #59).
-- **Los skills de personas destilados por la comunidad pasan por el índice [COMMUNITY.md](COMMUNITY.md)**: mantenlos en tu propio repo (las estrellas son tuyas), pasa la [tarjeta de fidelidad](references/fidelity-scorecard.md) para alcanzar grado B o superior, y envía un PR de una línea para ser incluido.
+- **Los skills de personas destilados por la comunidad pasan por el índice [COMMUNITY.md](COMMUNITY.md)**: mantenlos en tu propio repo (las estrellas son tuyas), pasa la [tarjeta de fidelidad](skills/personify/references/fidelity-scorecard.md) para alcanzar grado B o superior, y envía un PR de una línea para ser incluido.
 
 Reglas completas en [CONTRIBUTING.md](CONTRIBUTING.md). Para colecciones comunitarias existentes, orquestación multi-persona y aplicaciones temáticas, consulta [COMMUNITY.md](COMMUNITY.md).
 
@@ -219,21 +221,22 @@ Ingresa un nombre y Nuwa hace cuatro cosas:
 
 **4. Validación de calidad** — prueba con 3 preguntas que la persona respondió públicamente; la dirección debe coincidir. Luego prueba con 1 pregunta que nunca discutió; el skill debería mostrar incertidumbre apropiada en lugar de falsa confianza.
 
-Metodología completa en `references/extraction-framework.md`.
+Metodología completa en `skills/personify/references/extraction-framework.md`.
 
 ---
 
 ## Estructura del repositorio
 
 ```
-nuwa-skill/
-├── SKILL.md                    # Nuwa misma
-├── references/
-│   ├── extraction-framework.md # Metodología de extracción (léelo para profundizar)
-│   └── skill-template.md       # Plantilla para generar skills
+as-personify/
+├── skills/
+│   └── personify/
+│       ├── SKILL.md
+│       ├── skill-release.json
+│       ├── references/
+│       └── scripts/
+├── README.md
 └── examples/
-    ├── naval-perspective/       # Ejemplo completo de Naval + datos de investigación
-    └── elon-musk-perspective/   # Ejemplo completo de Musk + datos de investigación
 ```
 
 Toda la investigación es completamente transparente. Los ejemplos incluyen archivos de investigación completos: puedes ver cómo se recopiló, filtró y convirtió la información en modelos mentales.
@@ -244,7 +247,7 @@ Toda la investigación es completamente transparente. Los ejemplos incluyen arch
 
 <div align="center">
 
-[![Star History Chart](https://api.star-history.com/svg?repos=alchaincyf/nuwa-skill&type=Date)](https://star-history.com/#alchaincyf/nuwa-skill&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=borg0ai/as-personify&type=Date)](https://star-history.com/#borg0ai/as-personify&Date)
 
 </div>
 

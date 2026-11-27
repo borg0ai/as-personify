@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "skillId": "personify",
+  "channel": "stable",
+  "version": "1.0.0",
+  "source": {
+    "repository": "https://github.com/borg0ai/as-personify"
+  },
+  "updateManifestUrl": "https://raw.githubusercontent.com/borg0ai/as-personify/main/skills/personify/skill-release.json"
+}

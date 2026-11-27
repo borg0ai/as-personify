@@ -27,7 +27,7 @@ import urllib.request
 API = "https://api.github.com"
 
 # FIDELITY.md 占位/预估检测：结构化字段扫描，命中即判❌。
-# 依据：保真度分数必须来自独立双agent实测（见 references/fidelity-scorecard.md），
+# 依据：保真度分数必须来自独立双agent实测（见 skills/personify/references/fidelity-scorecard.md），
 # 「预填模板+补一行总分」不算跑过测试（先例：PR #70）。
 # 设计约束（2026-07-26对抗审查 P1-22/P1-23）：
 # 1. 只扫「关键字段行」（测试日期/总分/各维评分等），绝不全文搜词——
@@ -139,7 +139,7 @@ def check_target_repo(slug, token):
 
     fidelity = gh(f"/repos/{slug}/contents/FIDELITY.md", token, raw=True)
     if fidelity is None:
-        items.append(("❌", "缺 FIDELITY.md 保真度评分卡（见 references/fidelity-scorecard.md）"))
+        items.append(("❌", "缺 FIDELITY.md 保真度评分卡（见 skills/personify/references/fidelity-scorecard.md）"))
     else:
         m = re.search(r"总分[：:]\s*(\d+)\s*/\s*100", fidelity)
         if not m:
@@ -153,7 +153,7 @@ def check_target_repo(slug, token):
             items.append(("❌", "FIDELITY.md 关键字段（测试日期/总分/评分）检出占位或预估：`"
                           + "`、`".join(red_flags[:8])
                           + ("`" if len(red_flags) <= 8 else f"`…等{len(red_flags)}项")
-                          + "。保真度分数须由独立双agent实测产生（方法见 references/fidelity-scorecard.md），"
+                          + "。保真度分数须由独立双agent实测产生（方法见 skills/personify/references/fidelity-scorecard.md），"
                             "预填模板或自评预估分不满足收录门槛，请实测后更新评分卡"))
         else:
             items.append(("✅", "FIDELITY.md 关键字段未检出占位/预估"))
@@ -182,7 +182,7 @@ def main():
     if core_touched:
         all_ok = False
         lines.append(f"❌ PR改动了 COMMUNITY.md 以外的文件：`{'`, `'.join(core_touched[:10])}`")
-        if any(n == "SKILL.md" for n in core_touched):
+        if any(n in ("SKILL.md", "skills/personify/SKILL.md") for n in core_touched):
             lines.append("　　⚠️ SKILL.md 是核心资产，不接受外部PR改动（见 CONTRIBUTING.md），请从PR中移除")
     else:
         lines.append("✅ 只改动 COMMUNITY.md")

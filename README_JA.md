@@ -77,13 +77,13 @@ Nuwa はオープンな [Agent Skills](https://agentskills.io) 標準に基づ�
 お使いの agent（Claude Code、Codex、Cursor、OpenClaw、Hermes、CodeBuddy、Workbuddy、Gemini CLI、OpenCode など 50+ 対応）に伝える：
 
 ```
-このskillをインストールして：https://github.com/alchaincyf/nuwa-skill
+このskillをインストールして：https://github.com/borg0ai/as-personify
 ```
 
 または、汎用 CLI インストーラ（[vercel-labs/skills](https://github.com/vercel-labs/skills)、55+ runtime 対応）を使う：
 
 ```bash
-npx skills add alchaincyf/nuwa-skill
+npx skills add borg0ai/as-personify --skill personify
 ```
 
 現在の runtime を自動検出し、正しいディレクトリに skill を配置する。特定 runtime を指定する場合は `-a claude-code` / `-a codex` / `-a cursor` / `-a openclaw` などを付ける。
@@ -95,22 +95,24 @@ npx skills add alchaincyf/nuwa-skill
 
 | Runtime | パス |
 |---|---|
-| Claude Code | `~/.claude/skills/nuwa-skill/` |
-| Codex CLI | `~/.codex/skills/nuwa-skill/` |
-| Cursor | `~/.cursor/skills/nuwa-skill/` |
-| OpenClaw | `~/.openclaw/workspace/skills/nuwa-skill/` |
-| Hermes Agent | `tools/install_hermes_skill.py` を実行 |
+| Claude Code | `~/.claude/skills/personify/` |
+| Codex CLI | `~/.codex/skills/personify/` |
+| Cursor | `~/.cursor/skills/personify/` |
+| OpenClaw | `~/.openclaw/workspace/skills/personify/` |
+| Hermes Agent | use its configured skills directory |
 | その他 | 該当 runtime の `skills/` ディレクトリに clone |
 
 ```bash
-git clone https://github.com/alchaincyf/nuwa-skill <上記のパス>
+git clone https://github.com/borg0ai/as-personify /tmp/as-personify
+cp -R /tmp/as-personify/skills/personify <runtime-skills-directory>/personify
+# Replace placeholder with parent directory from runtime table
 ```
 
 </details>
 
 ### 方法3：参考資料として使う（runtime 不要）
 
-skills を自動ロードしない runtime でも、`SKILL.md` の内容を会話にペーストすればよい——本質はただの markdown + YAML frontmatter。
+skills を自動ロードしない runtime でも、`skills/personify/SKILL.md` の内容を会話にペーストすればよい——本質はただの markdown + YAML frontmatter。
 
 ---
 
@@ -191,7 +193,7 @@ Nuwaはすでに14人の人物 + 1つのテーマを蒸留した。それぞれ�
 
 人物Skillは一人の思考法を蒸留し、テーマSkillは一つの領域の方法論を蒸留する。各リポジトリには完全な調査データと効果例の対話が含まれている。
 
-🧪 **忠実度スコアカード**：15個の公式Skillはすべて独立した2エージェントによるブラインドテストを通過し（立場の一貫性/スタイルの識別度/エッジの誠実さ/出典の透明度/構造の完全性、方法論は [references/fidelity-scorecard.md](references/fidelity-scorecard.md) 参照）、**全員Aグレード（≥85点）**。各スコア：MrBeast/Naval/タレブ/ジョブズ/カルパシー/ポール・グレアム/張雪峰 97 · マンガー/ファインマン/Xメンター 96 · トランプ 95 · イリヤ 94 · 張一鳴 93 · 孫宇晨 91 · マスク 89。完全なスコアカードは各skillディレクトリ内の `FIDELITY.md` にある。
+🧪 **忠実度スコアカード**：15個の公式Skillはすべて独立した2エージェントによるブラインドテストを通過し（立場の一貫性/スタイルの識別度/エッジの誠実さ/出典の透明度/構造の完全性、方法論は [skills/personify/references/fidelity-scorecard.md](skills/personify/references/fidelity-scorecard.md) 参照）、**全員Aグレード（≥85点）**。各スコア：MrBeast/Naval/タレブ/ジョブズ/カルパシー/ポール・グレアム/張雪峰 97 · マンガー/ファインマン/Xメンター 96 · トランプ 95 · イリヤ 94 · 張一鳴 93 · 孫宇晨 91 · マスク 89。完全なスコアカードは各skillディレクトリ内の `FIDELITY.md` にある。
 
 リストにない人物やテーマを蒸留したい？Nuwaをインストールして「〇〇を蒸留して」と言うだけ。
 
@@ -202,7 +204,7 @@ Nuwaはすでに14人の人物 + 1つのテーマを蒸留した。それぞれ�
 Nuwaのエコシステムはコミュニティと共に成長するが、二つの異なる道を進む：
 
 - **`SKILL.md` はコア資産であり、外部PRによる変更は受け付けない**。方法論のバグや改善点を見つけたら→issueを立てて議論する。採用されたアイデアはメンテナーが実装し、commitで謝辞を記す（前例はPR #59）。
-- **コミュニティが蒸留した人物skillは [COMMUNITY.md](COMMUNITY.md) インデックスを通す**：自分のリポジトリに置き（starはあなたのもの）、[忠実度スコアカード](references/fidelity-scorecard.md)を実行してBグレード以上を取り、一行のPRを出せば収録される。
+- **コミュニティが蒸留した人物skillは [COMMUNITY.md](COMMUNITY.md) インデックスを通す**：自分のリポジトリに置き（starはあなたのもの）、[忠実度スコアカード](skills/personify/references/fidelity-scorecard.md)を実行してBグレード以上を取り、一行のPRを出せば収録される。
 
 完全なルールは [CONTRIBUTING.md](CONTRIBUTING.md) 参照。コミュニティの既存のコレクション、複数人格のオーケストレーション、テーマ応用は [COMMUNITY.md](COMMUNITY.md) を参照。
 
@@ -220,21 +222,22 @@ Nuwaのエコシステムはコミュニティと共に成長するが、二つ�
 
 **4. 品質検証** — その人が公開で回答したことがある3つの質問でテスト、方向性が一致していれば合格。次に、その人が議論したことのない1つの質問でテスト、スキルは断言せず適度な不確実性を示すべき。
 
-完全な方法論は `references/extraction-framework.md` にある。
+完全な方法論は `skills/personify/references/extraction-framework.md` にある。
 
 ---
 
 ## リポジトリ構造
 
 ```
-nuwa-skill/
-├── SKILL.md                    # Nuwa本体
-├── references/
-│   ├── extraction-framework.md # 抽出方法論（深く理解したい人はこれを）
-│   └── skill-template.md       # スキル生成テンプレート
+as-personify/
+├── skills/
+│   └── personify/
+│       ├── SKILL.md
+│       ├── skill-release.json
+│       ├── references/
+│       └── scripts/
+├── README.md
 └── examples/
-    ├── naval-perspective/       # Naval完全例 + 調査データ
-    └── elon-musk-perspective/   # マスク完全例 + 調査データ
 ```
 
 調査プロセスはすべて透明だ。examplesには完全な調査ファイルが含まれており、情報がどのように収集・フィルタリングされ、メンタルモデルになったかを確認できる。
@@ -245,7 +248,7 @@ nuwa-skill/
 
 <div align="center">
 
-[![Star History Chart](https://api.star-history.com/svg?repos=alchaincyf/nuwa-skill&type=Date)](https://star-history.com/#alchaincyf/nuwa-skill&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=borg0ai/as-personify&type=Date)](https://star-history.com/#borg0ai/as-personify&Date)
 
 </div>
 

@@ -76,13 +76,13 @@ Nuwa는 오픈된 [Agent Skills](https://agentskills.io) 표준 기반으로 구
 사용 중인 agent (Claude Code, Codex, Cursor, OpenClaw, Hermes, CodeBuddy, Workbuddy, Gemini CLI, OpenCode 등 50+ 개) 에게 말하라:
 
 ```
-이 skill을 설치해 줘: https://github.com/alchaincyf/nuwa-skill
+이 skill을 설치해 줘: https://github.com/borg0ai/as-personify
 ```
 
 또는 범용 CLI 설치 도구 ([vercel-labs/skills](https://github.com/vercel-labs/skills), 55+ runtime 지원):
 
 ```bash
-npx skills add alchaincyf/nuwa-skill
+npx skills add borg0ai/as-personify --skill personify
 ```
 
 현재 runtime을 자동 감지하여 올바른 디렉터리에 skill을 배치한다. 특정 runtime을 지정하려면 `-a claude-code` / `-a codex` / `-a cursor` / `-a openclaw` 등을 추가한다.
@@ -94,22 +94,24 @@ npx skills add alchaincyf/nuwa-skill
 
 | Runtime | 경로 |
 |---|---|
-| Claude Code | `~/.claude/skills/nuwa-skill/` |
-| Codex CLI | `~/.codex/skills/nuwa-skill/` |
-| Cursor | `~/.cursor/skills/nuwa-skill/` |
-| OpenClaw | `~/.openclaw/workspace/skills/nuwa-skill/` |
-| Hermes Agent | `tools/install_hermes_skill.py` 실행 |
+| Claude Code | `~/.claude/skills/personify/` |
+| Codex CLI | `~/.codex/skills/personify/` |
+| Cursor | `~/.cursor/skills/personify/` |
+| OpenClaw | `~/.openclaw/workspace/skills/personify/` |
+| Hermes Agent | use its configured skills directory |
 | 기타 | 해당 runtime의 `skills/` 디렉터리에 clone |
 
 ```bash
-git clone https://github.com/alchaincyf/nuwa-skill <위 경로>
+git clone https://github.com/borg0ai/as-personify /tmp/as-personify
+cp -R /tmp/as-personify/skills/personify <runtime-skills-directory>/personify
+# Replace placeholder with parent directory from runtime table
 ```
 
 </details>
 
 ### 방법3: 참고 자료로 사용 (runtime 불필요)
 
-skills를 자동 로드하지 않는 runtime이라도, `SKILL.md` 내용을 대화에 붙여넣으면 된다 — 본질은 그냥 markdown + YAML frontmatter다.
+skills를 자동 로드하지 않는 runtime이라도, `skills/personify/SKILL.md` 내용을 대화에 붙여넣으면 된다 — 본질은 그냥 markdown + YAML frontmatter다.
 
 ---
 
@@ -190,7 +192,7 @@ Nuwa는 이미 14명의 인물 + 1개의 테마를 증류했다. 각각은 독�
 
 인물 Skill은 한 사람의 사고방식을 증류하고, 테마 Skill은 한 영역의 방법론을 증류한다. 각 저장소에는 완전한 조사 데이터와 효과 예시 대화가 포함되어 있다.
 
-🧪 **충실도 점수표**: 15개 공식 Skill이 모두 독립된 두 에이전트의 블라인드 테스트를 통과했다(입장 일관성/스타일 식별도/경계 정직성/출처 투명성/구조 완전성, 방법론은 [references/fidelity-scorecard.md](references/fidelity-scorecard.md) 참조), **전원 A등급(≥85점)**. 각 점수: 미스터비스트/나발/탈레브/잡스/카파시/폴 그레이엄/장쉐펑 97 · 멍거/파인만/X 멘토 96 · 트럼프 95 · 일리야 94 · 장이밍 93 · 쑨위천 91 · 머스크 89. 전체 점수표는 각 skill 디렉터리 내 `FIDELITY.md`에 있다.
+🧪 **충실도 점수표**: 15개 공식 Skill이 모두 독립된 두 에이전트의 블라인드 테스트를 통과했다(입장 일관성/스타일 식별도/경계 정직성/출처 투명성/구조 완전성, 방법론은 [skills/personify/references/fidelity-scorecard.md](skills/personify/references/fidelity-scorecard.md) 참조), **전원 A등급(≥85점)**. 각 점수: 미스터비스트/나발/탈레브/잡스/카파시/폴 그레이엄/장쉐펑 97 · 멍거/파인만/X 멘토 96 · 트럼프 95 · 일리야 94 · 장이밍 93 · 쑨위천 91 · 머스크 89. 전체 점수표는 각 skill 디렉터리 내 `FIDELITY.md`에 있다.
 
 목록에 없는 인물이나 테마를 증류하고 싶은가? Nuwa를 설치하고 「〇〇를 증류해 줘」라고 말하면 된다.
 
@@ -201,7 +203,7 @@ Nuwa는 이미 14명의 인물 + 1개의 테마를 증류했다. 각각은 독�
 Nuwa의 생태계는 커뮤니티와 함께 자라지만, 두 갈래의 다른 길을 간다:
 
 - **`SKILL.md`는 핵심 자산이며 외부 PR 수정을 받지 않는다**. 방법론의 버그나 개선점을 발견하면 → issue를 열어 논의하고, 채택된 아이디어는 메인테이너가 구현하며 commit에서 감사를 표한다(선례는 PR #59).
-- **커뮤니티가 증류한 인물 skill은 [COMMUNITY.md](COMMUNITY.md) 인덱스를 통한다**: 자신의 저장소에 두고(star는 당신의 것), [충실도 점수표](references/fidelity-scorecard.md)를 돌려 B등급 이상을 받은 뒤, 한 줄 PR을 제출하면 수록된다.
+- **커뮤니티가 증류한 인물 skill은 [COMMUNITY.md](COMMUNITY.md) 인덱스를 통한다**: 자신의 저장소에 두고(star는 당신의 것), [충실도 점수표](skills/personify/references/fidelity-scorecard.md)를 돌려 B등급 이상을 받은 뒤, 한 줄 PR을 제출하면 수록된다.
 
 전체 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md) 참조. 커뮤니티의 기존 컬렉션, 다중 페르소나 오케스트레이션, 테마 응용은 [COMMUNITY.md](COMMUNITY.md) 참조.
 
@@ -219,21 +221,22 @@ Nuwa의 생태계는 커뮤니티와 함께 자라지만, 두 갈래의 다른 �
 
 **4. 품질 검증** — 해당 인물이 공개적으로 답한 3가지 질문으로 테스트, 방향이 일치해야 통과. 그런 다음 그가 논의한 적 없는 1가지 질문으로 테스트, 스킬은 단호하게 답하지 않고 적절한 불확실성을 보여야 함.
 
-전체 방법론은 `references/extraction-framework.md`에 있다.
+전체 방법론은 `skills/personify/references/extraction-framework.md`에 있다.
 
 ---
 
 ## 저장소 구조
 
 ```
-nuwa-skill/
-├── SKILL.md                    # Nuwa 본체
-├── references/
-│   ├── extraction-framework.md # 추출 방법론 (깊이 이해하고 싶다면 이것)
-│   └── skill-template.md       # 스킬 생성 템플릿
+as-personify/
+├── skills/
+│   └── personify/
+│       ├── SKILL.md
+│       ├── skill-release.json
+│       ├── references/
+│       └── scripts/
+├── README.md
 └── examples/
-    ├── naval-perspective/       # Naval 전체 예시 + 조사 데이터
-    └── elon-musk-perspective/   # 머스크 전체 예시 + 조사 데이터
 ```
 
 조사 과정은 완전히 투명하다. examples에는 완전한 조사 파일이 포함되어 있어 정보가 어떻게 수집, 필터링되어 정신 모델이 되었는지 확인할 수 있다.
@@ -244,7 +247,7 @@ nuwa-skill/
 
 <div align="center">
 
-[![Star History Chart](https://api.star-history.com/svg?repos=alchaincyf/nuwa-skill&type=Date)](https://star-history.com/#alchaincyf/nuwa-skill&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=borg0ai/as-personify&type=Date)](https://star-history.com/#borg0ai/as-personify&Date)
 
 </div>
 

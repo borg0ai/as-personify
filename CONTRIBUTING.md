@@ -4,7 +4,7 @@
 
 ## 一条核心规则
 
-**`SKILL.md` 是本仓库的核心资产，不接受外部PR改动。** 女娲方法论的每一行都经过维护者的实测验证和版本化优化（见darwin-skill流程），任何对它的修改只由维护者本人完成。
+**`SKILL.md` 是本仓库 `skills/personify/SKILL.md` 的核心资产，不接受外部PR改动。** 女娲方法论的每一行都经过维护者的实测验证和版本化优化（见darwin-skill流程），任何对它的修改只由维护者本人完成。
 
 这不是拒绝你的想法——如果你发现了方法论的bug或改进点，**开issue讨论**。被采纳的想法会由维护者写进SKILL.md，并在commit中致谢你（先例：PR #59发现的description超限bug已按此方式采纳）。
 
@@ -13,7 +13,7 @@
 `examples/` 是维护者出品的官方示范，保持统一的质量口径。社区蒸馏的人物skill走这条路：
 
 1. **放进你自己的GitHub仓库**（一个skill一个仓库，star和维护权都归你）
-2. **跑一遍保真度评分**（见 [references/fidelity-scorecard.md](references/fidelity-scorecard.md)），在仓库里放一份 `FIDELITY.md`
+2. **跑一遍保真度评分**（见 [skills/personify/references/fidelity-scorecard.md](skills/personify/references/fidelity-scorecard.md)），在仓库里放一份 `FIDELITY.md`
 3. **提PR把你的仓库链接加进 [COMMUNITY.md](COMMUNITY.md)**，一行搞定
 
 这对你更划算：你的作品有自己的门牌和star数，还能持续迭代不受本仓库节奏限制。
@@ -39,7 +39,7 @@
 | 类型 | 怎么提 |
 |------|--------|
 | 方法论bug/改进想法 | 开issue讨论（不要直接PR改SKILL.md） |
-| scripts/工具脚本修复 | 直接PR，说明复现步骤 |
+| skills/personify/scripts/工具脚本修复 | 直接PR，说明复现步骤 |
 | README翻译/文档错别字 | 直接PR |
 | 衍生工具/合集/编排项目 | 提PR加进COMMUNITY.md |
 
@@ -55,5 +55,5 @@
 ## English Summary
 
 - **`SKILL.md` is the core asset and does not accept external PRs.** Found a bug or improvement? Open an issue — adopted ideas are implemented by the maintainer with credit in the commit.
-- **Persona skills go to the community index, not `examples/`**: host the skill in your own repo (you keep the stars), run the [fidelity scorecard](references/fidelity-scorecard.md) (grade B or above), then PR a one-line entry to [COMMUNITY.md](COMMUNITY.md).
+- **Persona skills go to the community index, not `examples/`**: host the skill in your own repo (you keep the stars), run the [fidelity scorecard](skills/personify/references/fidelity-scorecard.md) (grade B or above), then PR a one-line entry to [COMMUNITY.md](COMMUNITY.md).
 - **Ethics**: no distilling living private individuals without consent; no impersonation/harassment use cases; medical/legal/financial personas need explicit disclaimers.

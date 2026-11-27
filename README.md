@@ -37,7 +37,7 @@
 
 <br>
 
-[![Star History Chart](https://api.star-history.com/svg?repos=alchaincyf/nuwa-skill&type=Date)](https://star-history.com/#alchaincyf/nuwa-skill&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=borg0ai/as-personify&type=Date)](https://star-history.com/#borg0ai/as-personify&Date)
 
 </div>
 
@@ -114,13 +114,13 @@ Naval     ❯ 你列了三个欲望。每个欲望都是你跟不快乐签的一
 打开你正在用的 agent（Claude Code、Codex、Cursor、OpenClaw、Hermes、CodeBuddy、Workbuddy、Gemini CLI、OpenCode 等），告诉它：
 
 ```
-帮我安装这个 skill：https://github.com/alchaincyf/nuwa-skill
+帮我安装这个 skill：https://github.com/borg0ai/as-personify
 ```
 
 或者用通用 CLI 安装器（[vercel-labs/skills](https://github.com/vercel-labs/skills)，支持 55+ runtime）：
 
 ```bash
-npx skills add alchaincyf/nuwa-skill
+npx skills add borg0ai/as-personify --skill personify
 ```
 
 它会自动识别你当前的 runtime 并把 skill 放到正确目录。需要指定时加 `-a claude-code` / `-a codex` / `-a cursor` / `-a openclaw` 等参数。
@@ -132,22 +132,24 @@ npx skills add alchaincyf/nuwa-skill
 
 | Runtime | 安装路径 |
 |---|---|
-| Claude Code | `~/.claude/skills/nuwa-skill/` |
-| Codex CLI | `~/.codex/skills/nuwa-skill/` |
-| Cursor | `~/.cursor/skills/nuwa-skill/` |
-| OpenClaw | `~/.openclaw/workspace/skills/nuwa-skill/` |
-| Hermes Agent | 跑 `tools/install_hermes_skill.py` |
+| Claude Code | `~/.claude/skills/personify/` |
+| Codex CLI | `~/.codex/skills/personify/` |
+| Cursor | `~/.cursor/skills/personify/` |
+| OpenClaw | `~/.openclaw/workspace/skills/personify/` |
+| Hermes Agent | use its configured skills directory |
 | 其他 runtime | clone 到对应 runtime 的 `skills/` 目录 |
 
 ```bash
-git clone https://github.com/alchaincyf/nuwa-skill <上面对应的路径>
+git clone https://github.com/borg0ai/as-personify /tmp/as-personify
+cp -R /tmp/as-personify/skills/personify <runtime-skills-directory>/personify
+# Replace placeholder with parent directory from runtime table
 ```
 
 </details>
 
 ### 方式三：作为参考资料使用
 
-即使 runtime 不支持 Agent Skills 自动加载，你也可以直接把 `SKILL.md` 的内容粘贴进对话——它本质就是一份 markdown + YAML frontmatter。
+即使 runtime 不支持 Agent Skills 自动加载，你也可以直接把 `skills/personify/SKILL.md` 的内容粘贴进对话——它本质就是一份 markdown + YAML frontmatter。
 
 ---
 
@@ -228,7 +230,7 @@ git clone https://github.com/alchaincyf/nuwa-skill <上面对应的路径>
 
 人物Skill蒸馏一个人的思维方式；主题Skill蒸馏一个领域的方法论。每个仓库都包含完整的调研数据和效果示例对话。
 
-🧪 **保真度评分卡**：15个官方Skill已全部通过独立双agent盲测（立场一致性/风格辨识度/边缘诚实度/来源透明度/结构完整度，方法论见 [references/fidelity-scorecard.md](references/fidelity-scorecard.md)），**全员A级（≥85分）**。各分数：MrBeast/纳瓦尔/塔勒布/乔布斯/Karpathy/Paul Graham/张雪峰 97 · 芒格/费曼/X导师 96 · 特朗普 95 · Ilya 94 · 张一鸣 93 · 孙宇晨 91 · 马斯克 89。完整评分卡见各skill目录内的 `FIDELITY.md`。
+🧪 **保真度评分卡**：15个官方Skill已全部通过独立双agent盲测（立场一致性/风格辨识度/边缘诚实度/来源透明度/结构完整度，方法论见 [skills/personify/references/fidelity-scorecard.md](skills/personify/references/fidelity-scorecard.md)），**全员A级（≥85分）**。各分数：MrBeast/纳瓦尔/塔勒布/乔布斯/Karpathy/Paul Graham/张雪峰 97 · 芒格/费曼/X导师 96 · 特朗普 95 · Ilya 94 · 张一鸣 93 · 孙宇晨 91 · 马斯克 89。完整评分卡见各skill目录内的 `FIDELITY.md`。
 
 想蒸馏不在列表里的人或主题？安装女娲，说「蒸馏一个XXX」就行。
 
@@ -239,7 +241,7 @@ git clone https://github.com/alchaincyf/nuwa-skill <上面对应的路径>
 女娲的生态由社区一起长大，但走两条不同的路：
 
 - **`SKILL.md` 是核心资产，不接受外部PR改动**。发现方法论的bug或改进点→开issue讨论，被采纳的想法由维护者实现并在commit中致谢（先例见PR #59）
-- **社区蒸馏的人物skill走 [COMMUNITY.md](COMMUNITY.md) 索引**：放你自己的仓库（star归你），跑一遍[保真度评分卡](references/fidelity-scorecard.md)拿到B级以上，提一行PR即可收录
+- **社区蒸馏的人物skill走 [COMMUNITY.md](COMMUNITY.md) 索引**：放你自己的仓库（star归你），跑一遍[保真度评分卡](skills/personify/references/fidelity-scorecard.md)拿到B级以上，提一行PR即可收录
 
 完整规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。社区已有的合集、多人格编排和主题应用，见 [COMMUNITY.md](COMMUNITY.md)。
 
@@ -277,32 +279,22 @@ npx skills add alchaincyf/darwin-skill
 
 **4. 质量验证**——拿3个此人公开回答过的问题测试，方向一致才通过。再用1个他没讨论过的问题测试，Skill应该表现出适度不确定而非斩钉截铁。
 
-完整方法论在 `references/extraction-framework.md`。
+完整方法论在 `skills/personify/references/extraction-framework.md`。
 
 ---
 
 ## 仓库结构
 
 ```
-nuwa-skill/
-├── SKILL.md                      # 女娲本体
-├── references/
-│   ├── extraction-framework.md   # 提炼方法论（想深入了解看这个）
-│   └── skill-template.md         # 生成Skill的模板
-└── examples/                          # 13个人物 + 1个主题，含完整调研数据
-    ├── steve-jobs-perspective/        # ⭐ 乔布斯（含实战对话记录）
-    ├── paul-graham-perspective/       # Paul Graham
-    ├── zhang-yiming-perspective/      # 张一鸣
-    ├── andrej-karpathy-perspective/   # Karpathy
-    ├── ilya-sutskever-perspective/    # Ilya Sutskever
-    ├── trump-perspective/             # 特朗普
-    ├── mrbeast-perspective/           # MrBeast
-    ├── elon-musk-perspective/         # 马斯克
-    ├── munger-perspective/            # 查理·芒格
-    ├── feynman-perspective/           # 费曼
-    ├── naval-perspective/             # Naval Ravikant
-    ├── taleb-perspective/             # 塔勒布
-    └── x-mastery-mentor/             # X导师（主题Skill）
+as-personify/
+├── skills/
+│   └── personify/
+│       ├── SKILL.md
+│       ├── skill-release.json
+│       ├── references/
+│       └── scripts/
+├── README.md
+└── examples/
 ```
 
 调研过程全透明。每个example都包含完整的调研文件，你可以看到信息怎么被收集、筛选、变成心智模型。乔布斯的示例还附带了一段完整的实战对话记录（聊AI硬件、OpenAI vs Anthropic、Apple破局），展示Skill在多轮深度对话中的表现。
@@ -377,7 +369,7 @@ Nuwa is an [Agent Skill](https://agentskills.io) that extracts cognitive framewo
 
 Not role-playing. Cognitive architecture extraction.
 
-**Install** (cross-runtime, auto-detects your agent): `npx skills add alchaincyf/nuwa-skill`
+**Install** (cross-runtime, auto-detects your agent): `npx skills add borg0ai/as-personify --skill personify`
 
 **How it works**: Input a name → 6 parallel research agents → 40+ primary sources → triple-verified mental models → quality-validated SKILL.md
 

@@ -74,13 +74,13 @@ Nuwa is built on the open [Agent Skills](https://agentskills.io) standard. It wo
 Open your skills-compatible agent — Claude Code, Codex, Cursor, OpenClaw, Hermes, CodeBuddy, Workbuddy, Gemini CLI, OpenCode, and 50+ more — and tell it:
 
 ```
-Install this skill for me: https://github.com/alchaincyf/nuwa-skill
+Install this skill for me: https://github.com/borg0ai/as-personify
 ```
 
 Or use the universal CLI installer ([vercel-labs/skills](https://github.com/vercel-labs/skills), supports 55+ runtimes):
 
 ```bash
-npx skills add alchaincyf/nuwa-skill
+npx skills add borg0ai/as-personify --skill personify
 ```
 
 It auto-detects your runtime and places the skill in the correct directory. Add `-a claude-code` / `-a codex` / `-a cursor` / `-a openclaw` to target a specific runtime.
@@ -92,22 +92,24 @@ It auto-detects your runtime and places the skill in the correct directory. Add 
 
 | Runtime | Path |
 |---|---|
-| Claude Code | `~/.claude/skills/nuwa-skill/` |
-| Codex CLI | `~/.codex/skills/nuwa-skill/` |
-| Cursor | `~/.cursor/skills/nuwa-skill/` |
-| OpenClaw | `~/.openclaw/workspace/skills/nuwa-skill/` |
-| Hermes Agent | run `tools/install_hermes_skill.py` |
+| Claude Code | `~/.claude/skills/personify/` |
+| Codex CLI | `~/.codex/skills/personify/` |
+| Cursor | `~/.cursor/skills/personify/` |
+| OpenClaw | `~/.openclaw/workspace/skills/personify/` |
+| Hermes Agent | use its configured skills directory |
 | Any other | clone into that runtime's `skills/` directory |
 
 ```bash
-git clone https://github.com/alchaincyf/nuwa-skill <path-above>
+git clone https://github.com/borg0ai/as-personify /tmp/as-personify
+cp -R /tmp/as-personify/skills/personify <runtime-skills-directory>/personify
+# Replace placeholder with parent directory from runtime table
 ```
 
 </details>
 
 ### Option 3: Use as a reference (no runtime needed)
 
-Even without a skills-aware runtime, you can paste any `SKILL.md` into your prompt context — Nuwa is plain markdown + YAML frontmatter.
+Even without a skills-aware runtime, you can paste `skills/personify/SKILL.md` into your prompt context — Nuwa is plain markdown + YAML frontmatter.
 
 ---
 
@@ -188,7 +190,7 @@ Nuwa has already distilled 14 people + 1 topic. Each is a standalone, ready-to-i
 
 Person skills distill how one mind thinks; the topic skill distills a field's methodology. Every repo ships with full research data and example conversations.
 
-🧪 **Fidelity scorecard**: all 15 official skills passed independent dual-agent blind testing (stance consistency / style recognizability / edge honesty / source transparency / structural completeness; methodology in [references/fidelity-scorecard.md](references/fidelity-scorecard.md)), **all grade A (≥85)**. Scores: MrBeast/Naval/Taleb/Jobs/Karpathy/Paul Graham/Zhang Xuefeng 97 · Munger/Feynman/X Mentor 96 · Trump 95 · Ilya 94 · Zhang Yiming 93 · Sun Yuchen 91 · Musk 89. Full scorecard in each skill's `FIDELITY.md`.
+🧪 **Fidelity scorecard**: all 15 official skills passed independent dual-agent blind testing (stance consistency / style recognizability / edge honesty / source transparency / structural completeness; methodology in [skills/personify/references/fidelity-scorecard.md](skills/personify/references/fidelity-scorecard.md)), **all grade A (≥85)**. Scores: MrBeast/Naval/Taleb/Jobs/Karpathy/Paul Graham/Zhang Xuefeng 97 · Munger/Feynman/X Mentor 96 · Trump 95 · Ilya 94 · Zhang Yiming 93 · Sun Yuchen 91 · Musk 89. Full scorecard in each skill's `FIDELITY.md`.
 
 Want someone not on the list? Install Nuwa and just say "distill XXX".
 
@@ -199,7 +201,7 @@ Want someone not on the list? Install Nuwa and just say "distill XXX".
 Nuwa's ecosystem grows with the community, along two different paths:
 
 - **`SKILL.md` is the core asset and does not accept external PRs**. Found a bug or improvement in the methodology → open an issue to discuss; adopted ideas are implemented by the maintainer and credited in the commit (see PR #59 for precedent).
-- **Community-distilled person skills go through the [COMMUNITY.md](COMMUNITY.md) index**: keep them in your own repo (the stars are yours), run the [fidelity scorecard](references/fidelity-scorecard.md) to reach grade B or above, and submit a one-line PR to be listed.
+- **Community-distilled person skills go through the [COMMUNITY.md](COMMUNITY.md) index**: keep them in your own repo (the stars are yours), run the [fidelity scorecard](skills/personify/references/fidelity-scorecard.md) to reach grade B or above, and submit a one-line PR to be listed.
 
 Full rules in [CONTRIBUTING.md](CONTRIBUTING.md). For existing community collections, multi-persona orchestration, and topic applications, see [COMMUNITY.md](COMMUNITY.md).
 
@@ -217,21 +219,22 @@ Input a name, and Nuwa does four things:
 
 **4. Quality validation** — test with 3 questions the person publicly answered; the direction must match. Then test with 1 question they never addressed; the skill should show appropriate uncertainty rather than false confidence.
 
-Full methodology in `references/extraction-framework.md`.
+Full methodology in `skills/personify/references/extraction-framework.md`.
 
 ---
 
 ## Repository Structure
 
 ```
-nuwa-skill/
-├── SKILL.md                    # Nuwa herself
-├── references/
-│   ├── extraction-framework.md # Extraction methodology (read this for depth)
-│   └── skill-template.md       # Template for generating skills
+as-personify/
+├── skills/
+│   └── personify/
+│       ├── SKILL.md
+│       ├── skill-release.json
+│       ├── references/
+│       └── scripts/
+├── README.md
 └── examples/
-    ├── naval-perspective/       # Naval full example + research data
-    └── elon-musk-perspective/   # Musk full example + research data
 ```
 
 All research is fully transparent. The examples include complete research files — you can see how information was collected, filtered, and turned into mental models.
@@ -242,7 +245,7 @@ All research is fully transparent. The examples include complete research files 
 
 <div align="center">
 
-[![Star History Chart](https://api.star-history.com/svg?repos=alchaincyf/nuwa-skill&type=Date)](https://star-history.com/#alchaincyf/nuwa-skill&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=borg0ai/as-personify&type=Date)](https://star-history.com/#borg0ai/as-personify&Date)
 
 </div>
 
