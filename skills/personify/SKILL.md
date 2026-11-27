@@ -6,7 +6,7 @@ metadata:
   author: "花叔"
   homepage: "https://github.com/alchaincyf"
   repository: "https://github.com/borg0ai/as-personify"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Personify · 女娲 Skill造人术

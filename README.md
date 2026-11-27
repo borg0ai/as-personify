@@ -330,6 +330,14 @@ as-personify/
 
 <img src="wechat-qrcode.jpg" alt="公众号二维码" width="360">
 
+## 版本记录
+
+### v1.0.1 (2026-11-27)
+
+- 将技能打包至标准 `skills/personify/` 目录并补齐 `skill-release.json`（支持 `npx skills add borg0ai/as-personify --skill personify`）
+- 修复 `download_subtitles.sh` 中缺失标记文件导致中文字幕回退的缺陷并增加 `yt-dlp` 依赖校验
+- 补全 `SKILL.md` 到 `references/fidelity-scorecard.md` 的引用，修复 `COMMUNITY.md` 与 `.github/scripts/community_check.py` 路径
+
 ## 许可证
 
 MIT — 随便用，随便改，随便造。

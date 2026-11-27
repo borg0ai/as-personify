@@ -274,6 +274,14 @@ Huashu / Huasheng, AI Native Coder, indie developer. All products are built by A
 - Bilibili: [花叔](https://space.bilibili.com/14097567)
 - YouTube: [@Alchain](https://www.youtube.com/@Alchain)
 
+## Releases
+
+### v1.0.1 (2026-11-27)
+
+- Packaged the skill under the standard `skills/personify/` layout with `skill-release.json` (supporting `npx skills add borg0ai/as-personify --skill personify`)
+- Fixed `download_subtitles.sh` missing-marker fallback for manual Chinese subtitles and added a `yt-dlp` prerequisite check
+- Linked `references/fidelity-scorecard.md` from `SKILL.md` and updated paths in `COMMUNITY.md` and `.github/scripts/community_check.py`
+
 ## License
 
 MIT — use it, modify it, build with it.

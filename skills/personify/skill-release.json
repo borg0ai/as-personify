@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "skillId": "personify",
   "channel": "stable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "source": {
     "repository": "https://github.com/borg0ai/as-personify"
   },
